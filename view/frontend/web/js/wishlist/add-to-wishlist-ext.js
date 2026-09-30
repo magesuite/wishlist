@@ -177,10 +177,11 @@ define([
                         this.reloadCustomerData();
                         this.reloadMessages();
                     } else {
+                        this._triggerSelected(trigger, false);
                         const uencParam = params.data.uenc
                             ? params.data.uenc.replaceAll(',', '')
                             : '';
-                        window.location.replace(
+                        window.location.assign(
                             url.build(
                                 'customer/account/login/referer/' +
                                 uencParam
